@@ -441,3 +441,11 @@ body.home-light {
 .home-light .card-photo {
   filter: saturate(.72) contrast(1.03);
 }
+
+/* CONTACT: 法人はYOLO相談、個人撮影はLetter.へ振り分ける */
+.home-light #contact { order: 10; }
+.contact-paths { display: grid; gap: var(--sp-6); text-align: left; }
+.contact-path { padding: var(--sp-6); border: 1px solid rgba(17,17,17,.14); border-radius: 12px; background: #ffffff; }
+.contact-path h3 { font-size: 1.05rem; font-weight: 600; margin: 0 0 var(--sp-3); color: #111111; }
+.contact-path p { margin: 0 0 var(--sp-4); color: rgba(17,17,17,.72); font-size: var(--fs-small); }
+@media (min-width: 760px) { .contact-paths { grid-template-columns: 1fr 1fr; } }
