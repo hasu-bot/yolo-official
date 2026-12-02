@@ -25,6 +25,21 @@
     targets.forEach(function (el) { el.classList.add("pa-arm"); io.observe(el); });
   }
 
+  // 出現する瞬間だけアニメーションを付け、画面外の本文も撮影できる状態にする。
+  if ("IntersectionObserver" in window && !reduce) {
+    var yoloObserver = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (entry.intersectionRatio < 0.2) return;
+        entry.target.classList.add("ac-yolo-in");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.2 });
+    document.documentElement.classList.add("ac-yolo-motion");
+    document.querySelectorAll("[data-yolo-reveal]").forEach(function (block) {
+      yoloObserver.observe(block);
+    });
+  }
+
   /* フィルムストリップ：デスクトップではゆっくり流れる。触れる・フォーカスで停止。スクロール／スワイプは常に可能 */
   var strip = document.querySelector(".pa-strip");
   if (strip && !reduce && window.matchMedia("(hover: hover)").matches) {

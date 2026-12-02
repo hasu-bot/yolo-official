@@ -1,7 +1,11 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" data-accent="amber">
 <head>
   <meta charset="utf-8" />
+  <script>
+    const accent = new URLSearchParams(location.search).get("accent");
+    if (["amber", "red", "bone"].includes(accent)) document.documentElement.dataset.accent = accent;
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Creative YOLO ｜ 熊本のクリエイティブコミュニティ</title>
   <meta name="description" content="熊本で写真・映像・演技・音楽を「やってみたい」人のコミュニティ。撮影会から写真展・映画祭まで、入口から発表の場までを熊本のまちなかに作っています。スマホ1台から、どうぞ。" />
@@ -35,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho+B1:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="yolo-tokens.css?v=20260921b" />
-  <link rel="stylesheet" href="proposal-ac.css?v=20261202ac-hero" />
+  <link rel="stylesheet" href="proposal-ac.css?v=20261203ac2" />
 </head>
 <body class="pa">
   <a class="skip-link" href="#main">本文へ移動</a>
@@ -79,10 +83,10 @@
     <section class="pa-hero" id="top" aria-label="Creative YOLO">
       <div class="pa-hero-slides" data-hero-slides aria-hidden="true">
         <figure class="pa-slide pa-slide-theater is-active"><img src="assets/yolo-film-festival-hero-2025.jpg" alt="" width="1800" height="1202" fetchpriority="high" /></figure>
-        <figure class="pa-slide pa-slide-studio"><img src="assets/lumina-site-shoot.jpg" alt="" width="1600" height="1069" /></figure>
+        <figure class="pa-slide pa-slide-studio"><img src="assets/lumina-site-shoot.jpg" alt="会場内での撮影の様子" width="1600" height="1069" /></figure>
         <figure class="pa-slide pa-slide-coast"><img src="assets/last-call-movie-gallery-3.jpg" alt="" width="2200" height="1467" /></figure>
         <figure class="pa-slide pa-slide-walk"><img src="history/img/2025-07-20.jpg" alt="" width="900" height="601" /></figure>
-        <figure class="pa-slide pa-slide-exhibition"><img src="assets/lumina-site-group.jpg" alt="" width="1600" height="1069" /></figure>
+        <figure class="pa-slide pa-slide-exhibition"><img src="assets/lumina-site-group.jpg" alt="会場に集まった出展者たち" width="1600" height="1069" /></figure>
       </div>
       <div class="pa-hero-shade" aria-hidden="true"></div>
       <div class="pa-hero-inner">
@@ -94,32 +98,21 @@
 
     <section class="pa-yolo" id="yolo" aria-label="YOLOとは？">
       <h2 class="pa-label">What's YOLO?</h2>
-      <div class="pa-acronym" aria-label="YOLO = You Only Live Once">
-        <div data-reveal><b>Y</b><span>You</span></div>
-        <div data-reveal><b>O</b><span>Only</span></div>
-        <div data-reveal><b>L</b><span>Live</span></div>
-        <div data-reveal><b>O</b><span>Once</span></div>
+      <p class="pa-yolo-line" data-yolo-reveal>——人生は、一度きり。</p>
+      <div class="pa-acronym" data-yolo-reveal aria-label="YOLO = You Only Live Once">
+        <div><b>Y</b><span>You</span></div>
+        <div><b>O</b><span>Only</span></div>
+        <div><b>L</b><span>Live</span></div>
+        <div><b>O</b><span>Once</span></div>
       </div>
-      <p class="pa-yolo-line" data-reveal>——人生は、一度きり。</p>
-      <p class="pa-yolo-body" data-reveal>だから、興味のままで終わらせない。<br />撮ってみたい。演じてみたい。作ってみたい。<br />その気持ちを、<strong>実際に動き出せる機会</strong>へつなげるために、Creative YOLOはあります。</p>
-      <div class="pa-yolo-roles" data-reveal>
-        <p>YOLOがつくるのは、作品だけではありません。</p>
-        <p class="pa-yolo-sub"><span class="nowrap">挑戦できる機会と、</span><wbr /><span class="nowrap"><em>次につながる経験</em>をつくります。</span></p>
-        <ul class="pa-roles">
-          <li><span>興味があれば</span><strong>まず参加する</strong></li>
-          <li><span>仲間と</span><strong>実際につくる</strong></li>
-          <li><span>できたものを</span><strong>人に届ける</strong></li>
-        </ul>
-        <p class="pa-yolo-note">撮影会や演技練習のような小さな入口から、映画制作、展示、映画祭のような発表の場まで。<br />ひとつの挑戦が、次の挑戦につながる流れを熊本につくっています。</p>
-      </div>
-      <div class="pa-manifesto" data-reveal>
-        <h3>才能の問題じゃない。場所の問題だった。</h3>
-        <div>
-          <p>撮りたい人、演じたい人、歌いたい人、作りたい人。<br />熊本にはたくさんいるのに、多くが「仲間がいない」「発表の場がない」で止まってしまう。</p>
-          <p>Creative YOLO は、その全部の受け皿です。<br />毎月の撮影会や練習会で始めて、年に一度の写真展と映画祭で発表する。<br />入口から舞台までの階段を、このまちに作っています。</p>
-          <p>合言葉はひとつ。<strong>まず、投げてみよう。</strong><br />うまくなくていい。始めたことが、もう作品です。</p>
-        </div>
-      </div>
+      <p class="pa-yolo-body" data-yolo-reveal>だから、興味のままで終わらせない。</p>
+      <p class="pa-yolo-body" data-yolo-reveal>撮ってみたい。演じてみたい。作ってみたい。</p>
+      <p class="pa-yolo-sub" data-yolo-reveal>挑戦できる機会と、次につながる経験をつくります。</p>
+      <ul class="pa-roles" data-yolo-reveal>
+        <li><span>興味があれば</span><strong>まず参加する</strong></li>
+        <li><span>仲間と</span><strong>実際につくる</strong></li>
+        <li><span>できたものを</span><strong>人に届ける</strong></li>
+      </ul>
     </section>
 
     <section class="pa-projects" id="projects" aria-label="Projects">
@@ -138,7 +131,7 @@
         </div>
       </a>
       <a class="pa-panel" href="https://lumina-site-ecru.vercel.app/" target="_blank" rel="noopener noreferrer">
-        <img src="assets/lumina-site-group.jpg" alt="写真映像展 lumina の会場に集まった参加者" width="1600" height="1069" loading="lazy" decoding="async" />
+        <img src="assets/lumina-site-group.jpg" alt="会場に集まった出展者たち" width="1600" height="1069" loading="lazy" decoding="async" />
         <div class="pa-panel-body" data-reveal>
           <p class="pa-label">EXHIBITION</p>
           <h3>写真映像展 lumina</h3>
@@ -157,11 +150,11 @@
       </a>
 
       <div class="pa-minis">
-        <a href="/hub/events" data-reveal>
-          <img src="history/img/2025-07-20.jpg" width="900" height="601" alt="杖立温泉フォトウォーク" loading="lazy" decoding="async" />
+        <a href="https://yolo-photo-walk.vercel.app/" target="_blank" rel="noopener noreferrer" data-reveal>
+          <img src="history/img/2026-08-23.jpg" width="1600" height="1067" alt="YOLO CHARITY PHOTO WALK in 黒川温泉の様子" loading="lazy" decoding="async" />
           <div class="pa-mini-copy">
-            <p class="pa-label">MONTHLY</p><h3>撮影会・フォトウォーク</h3>
-            <p>カメラや写真をきっかけに、実際に撮って交流する活動。初めての人でも参加しやすい、YOLOの入口のひとつです。</p><span>イベント一覧 →</span>
+            <p class="pa-label">CHARITY / COMMUNITY</p><h3>チャリティーフォトウォーク</h3>
+            <p>写真を楽しみながら地域を歩き、開催に必要な経費を除いた金額を支援へ届ける活動。開催後は収支・寄付額・寄付先・証明を公開しています。</p><span>活動・寄付実績を見る →</span>
           </div>
         </a>
         <a href="/hub/events" data-reveal>
@@ -172,7 +165,7 @@
           </div>
         </a>
         <a href="https://yolo-soudan.vercel.app/" target="_blank" rel="noopener noreferrer" data-reveal>
-          <img src="assets/lumina-site-shoot.jpg" width="1600" height="1069" alt="luminaでカメラマンとモデルが一緒に撮影する様子" loading="lazy" decoding="async" />
+          <img src="assets/lumina-site-shoot.jpg" width="1600" height="1069" alt="会場内での撮影の様子" loading="lazy" decoding="async" />
           <div class="pa-mini-copy">
             <p class="pa-label">FOR BUSINESS</p><h3>YOLO相談</h3>
             <p>企業・店舗・地域の「撮ってほしい」「作ってほしい」という相談を、クリエイターや制作の機会につなげる窓口です。</p><span>相談サイト →</span>
@@ -202,6 +195,7 @@
           <img src="history/img/2025-07-20.jpg" width="900" height="601" alt="" loading="lazy" decoding="async" />
           <h2>参加する</h2>
           <a href="https://line.me/R/ti/p/@140irxqh" data-line>公式LINEを友だち追加する →</a>
+          <a href="/hub/events">イベント一覧 →</a>
         </article>
         <article>
           <img src="assets/last-call-movie-gallery-1.jpg" width="2200" height="1467" alt="" loading="lazy" decoding="async" />
@@ -210,12 +204,12 @@
           <a href="/talents/">公式モデル →</a>
         </article>
         <article>
-          <img src="assets/lumina-site-group.jpg" width="1600" height="1069" alt="" loading="lazy" decoding="async" />
+          <img src="assets/lumina-site-group.jpg" width="1600" height="1069" alt="会場に集まった出展者たち" loading="lazy" decoding="async" />
           <h2>YOLO COMMUNITY</h2>
           <a href="https://community.creativeyolo.com/">YOLO COMMUNITYを開く →</a>
         </article>
         <article>
-          <img src="assets/lumina-site-shoot.jpg" width="1600" height="1069" alt="" loading="lazy" decoding="async" />
+          <img src="assets/lumina-site-shoot.jpg" width="1600" height="1069" alt="会場内での撮影の様子" loading="lazy" decoding="async" />
           <h2>相談する</h2>
           <a href="https://yolo-soudan.vercel.app/">制作・取材を相談する →</a>
           <a href="https://letter-camera-consultation.vercel.app/">Letter. で相談する →</a>
@@ -317,8 +311,13 @@
         <p class="pa-label">Community</p>
         <h2>ひとりで始めなくていい。</h2>
         <p>写真、映像、演技、モデル、音楽。さまざまなことに興味を持つ人が集まり、10代から30代を中心に<strong>約100名</strong>が参加しています。</p>
-        <p>すでに活動している人だけの場所ではありません。まだ何をやりたいか決まっていない人も、まずはイベントを見たり、一度参加してみたりするところから始められます。</p>
         <p><a class="pa-text-link" href="#join">参加方法を見る →</a></p>
+        <div class="pa-hub" id="hub">
+          <p class="pa-label">YOLO COMMUNITY</p>
+          <p><strong>YOLO COMMUNITY</strong> は、メンバー向けの活動拠点です。イベント予定やメンバー情報、これまでの参加履歴などをまとめて確認できます。</p>
+          <p class="pa-hub-actions"><a class="pa-btn pa-btn-line" href="/hub/">YOLO COMMUNITYを開く →</a> <a class="pa-text-link" href="/hub/my">Discordでログイン</a></p>
+          <p class="pa-small">イベントとメンバー名鑑はどなたでも閲覧できます。活動履歴やマイページは、Discord認証後に利用できます。</p>
+        </div>
       </div>
       <div class="pa-strip" tabindex="0" role="region" aria-label="活動の様子（横にスクロールできます）">
         <ul>
@@ -354,17 +353,6 @@
         <div class="talent-visual" data-reveal aria-hidden="true">
           <div class="talent-word">MODEL<br />ACTOR</div>
         </div>
-      </div>
-    </section>
-
-    <section class="pa-hub" id="hub" aria-label="YOLO COMMUNITY">
-      <div class="pa-narrow" data-reveal>
-        <p class="pa-label">YOLO COMMUNITY</p>
-        <h2>参加したあとも、活動がつながる。</h2>
-        <p><strong>YOLO COMMUNITY</strong> は、メンバー向けの活動拠点です。イベント予定やメンバー情報、これまでの参加履歴などをまとめて確認できます。</p>
-        <p>参加した活動が記録として残り、次の企画や新しいつながりへ進みやすくなる。YOLOでの活動を続けていくための場所です。</p>
-        <p class="pa-hub-actions"><a class="pa-btn pa-btn-line" href="/hub/">YOLO COMMUNITYを開く →</a> <a class="pa-text-link" href="/hub/my">Discordでログイン</a></p>
-        <p class="pa-small">イベントとメンバー名鑑はどなたでも閲覧できます。活動履歴やマイページは、Discord認証後に利用できます。</p>
       </div>
     </section>
 
@@ -441,6 +429,6 @@
   </footer>
 
   <script src="site.js?v=20261028nav"></script>
-  <script src="proposal-ac.js?v=20261202ac"></script>
+  <script src="proposal-ac.js?v=20261203ac2"></script>
 </body>
 </html>
