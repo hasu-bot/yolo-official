@@ -276,6 +276,16 @@ h2 { font-family: var(--f-serif); font-size: clamp(1.7rem, 3.6vw, 3.1rem); line-
 }
 @media (max-width: 760px) {
   .sp-only { display: inline; }
+  .section, .join { padding-top: 52px; padding-bottom: 52px; }
+  .sec-head { margin-bottom: 28px; }
+  .year { padding-bottom: 36px; }
+  .feature-grid { gap: 40px; }
+  .contents { padding-top: 32px; padding-bottom: 32px; }
+  .contents ol a { padding: 10px 0; }
+  .c-ja { display: none; }
+  .contents ol a { grid-template-areas: "n en"; }
+  .pc-biz { min-height: 0; }
+  .join-title { margin-bottom: 28px; }
   .cover-meta span:nth-child(2) { display: none; }
   .masthead { font-size: 17.6vw; line-height: .92; text-align: left; }
   .masthead span { display: block; }
@@ -289,18 +299,19 @@ h2 { font-family: var(--f-serif); font-size: clamp(1.7rem, 3.6vw, 3.1rem); line-
   .sec-num { font-size: 3.6rem; }
   .acronym b { font-size: 21vw; }
   .yolo-cols, .community-cols, .talent-shell, .hub-cols, .join-cols { grid-template-columns: 1fr; }
-  .feature-grid { display: flex; flex-direction: column; gap: 56px; }
+  .feature-grid { display: flex; flex-direction: column; }
   .pc-walk { margin-top: 0; }
   .pc-lumina, .pc-film, .pc-walk, .pc-festival, .pc-acting { --ar: 4 / 3; }
   .pc-biz { min-height: 360px; }
   .history-lead { margin-left: 0; }
   .year-photos { gap: 12px; }
-  .year-photos .ph { grid-column: span 12; }
-  .year-photos .ph img { aspect-ratio: 3 / 2; }
+  .year-photos, .gallery { gap: 10px; }
+  .year-photos .ph, .gallery .ph { grid-row: auto; grid-column: span 6; margin-top: 0; }
+  .year-photos .ph img, .gallery .ph img { aspect-ratio: 4 / 5; }
+  .year-photos .ph.s12 { grid-column: span 12; }
+  .year-photos .ph.s12 img { aspect-ratio: 3 / 2; }
+  .ph figcaption { flex-direction: column; gap: 2px; font-size: .72rem; }
   .drop, .raise { margin-top: 0; }
-  .gallery { gap: 12px; }
-  .gallery .ph { grid-row: auto; grid-column: span 12; margin-top: 0; }
-  .gallery .ph img { aspect-ratio: 3 / 2; }
   .talent-featured-list li:nth-child(even) { margin-top: 24px; }
   .news-list li { grid-template-columns: 1fr; gap: 4px; }
   .contact-paths { grid-template-columns: 1fr; }
