@@ -31,16 +31,6 @@ html { scroll-behavior: smooth; }
   --pa-entry-edge: rgba(0,0,0,.94);
   --pa-entry-mid: rgba(0,0,0,.42);
 }
-:root[data-accent="red"] {
-  --ac-accent: #d63a2f;
-  --ac-accent-soft: #ffaaa4;
-}
-:root[data-accent="bone"] {
-  --ac-accent: #e9e2d0;
-  --ac-accent-soft: var(--pa-white);
-  --ac-accent-glow: color-mix(in srgb, var(--pa-white) 11%, transparent);
-  --ac-accent-tint: color-mix(in srgb, var(--pa-white) 12%, var(--pa-bg));
-}
 
 .pa {
   --pa-pad: clamp(20px, 5vw, 72px);
