@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho+B1:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="yolo-tokens.css?v=20260921b" />
-  <link rel="stylesheet" href="proposal-ac.css?v=20261203ac2" />
+  <link rel="stylesheet" href="proposal-ac.css?v=20261203ac4" />
 </head>
 <body class="pa">
   <a class="skip-link" href="#main">本文へ移動</a>
@@ -111,63 +111,74 @@
       </ul>
     </section>
 
-    <section class="pa-projects" id="projects" aria-label="Projects">
+    <section class="pa-projects" id="projects" aria-labelledby="projects-title">
       <div class="pa-head" data-reveal>
-        <p class="pa-label">Projects</p>
-        <h2>挑戦できる場所を、つくっています。</h2>
+        <p class="pa-projects-label"><span aria-hidden="true">01</span> Projects</p>
+        <h2 id="projects-title">挑戦できる場所を、つくっています。</h2>
       </div>
 
-      <a class="pa-panel" href="https://festival.creativeyolo.com/" target="_blank" rel="noopener noreferrer">
-        <img src="assets/yolo-film-festival-hero-2025.jpg" alt="第1回「あなたのまちの映画祭」 電気館のスクリーン" width="1800" height="1202" loading="lazy" decoding="async" />
-        <div class="pa-panel-body" data-reveal>
-          <p class="pa-label">FILM FESTIVAL</p>
-          <h3>あなたのまちの映画祭</h3>
-          <p>熊本の映画館を舞台に、地域から生まれた作品と観客が出会う映画祭。つくる人にも、観る人にも、新しい入口をつくります。</p>
-          <span class="pa-panel-link">公式サイト →</span>
-        </div>
-      </a>
-      <a class="pa-panel" href="https://lumina-site-ecru.vercel.app/" target="_blank" rel="noopener noreferrer">
-        <img src="assets/lumina-site-group.jpg" alt="会場に集まった出展者たち" width="1600" height="1069" loading="lazy" decoding="async" />
-        <div class="pa-panel-body" data-reveal>
-          <p class="pa-label">EXHIBITION</p>
-          <h3>写真映像展 lumina</h3>
-          <p>写真や映像を、実際の展示空間で人に届ける機会。作品をつくるだけで終わらず、発表する経験までつなげます。</p>
-          <span class="pa-panel-link">公式サイト →</span>
-        </div>
-      </a>
-      <a class="pa-panel" href="https://last-call-movie.vercel.app/" target="_blank" rel="noopener noreferrer">
-        <img src="assets/last-call-movie-gallery-3.jpg" alt="映画『ラストコール』の上映イベント" width="2200" height="1467" loading="lazy" decoding="async" />
-        <div class="pa-panel-body" data-reveal>
-          <p class="pa-label">FILM</p>
-          <h3>映画『ラストコール』</h3>
-          <p>熊本・天草を舞台に制作した青春映画。企画から撮影、上映まで、多くの人と一緒に一本の作品を形にしました。</p>
-          <span class="pa-panel-link">公式サイト →</span>
-        </div>
-      </a>
-
-      <div class="pa-minis">
-        <a href="https://yolo-photo-walk.vercel.app/" target="_blank" rel="noopener noreferrer" data-reveal>
-          <img src="history/img/2026-08-23.jpg" width="1600" height="1067" alt="YOLO CHARITY PHOTO WALK in 黒川温泉の様子" loading="lazy" decoding="async" />
-          <div class="pa-mini-copy">
-            <p class="pa-label">CHARITY / COMMUNITY</p><h3>チャリティーフォトウォーク</h3>
-            <p>写真を楽しみながら地域を歩き、開催に必要な経費を除いた金額を支援へ届ける活動。開催後は収支・寄付額・寄付先・証明を公開しています。</p><span>活動・寄付実績を見る →</span>
-          </div>
-        </a>
-        <a href="/hub/events" data-reveal>
-          <img src="history/img/2024-11-23.jpg" width="900" height="600" alt="演技＆映像ワークショップ" loading="lazy" decoding="async" />
-          <div class="pa-mini-copy">
-            <p class="pa-label">MONTHLY</p><h3>演技練習会</h3>
-            <p>声を出し、身体を動かし、実際に演じてみる練習の場。未経験から試すことができ、作品への出演につながることもあります。</p><span>イベント一覧 →</span>
-          </div>
-        </a>
-        <a href="https://yolo-soudan.vercel.app/" target="_blank" rel="noopener noreferrer" data-reveal>
-          <img src="assets/lumina-site-shoot.jpg" width="1600" height="1069" alt="会場内での撮影の様子" loading="lazy" decoding="async" />
-          <div class="pa-mini-copy">
-            <p class="pa-label">FOR BUSINESS</p><h3>YOLO相談</h3>
-            <p>企業・店舗・地域の「撮ってほしい」「作ってほしい」という相談を、クリエイターや制作の機会につなげる窓口です。</p><span>相談サイト →</span>
-          </div>
-        </a>
-      </div>
+      <ol class="pa-project-list" role="list">
+        <li class="pa-project-wide">
+          <a class="pa-panel" href="https://festival.creativeyolo.com/" target="_blank" rel="noopener noreferrer">
+            <img src="assets/yolo-film-festival-hero-2025.jpg" alt="第1回「あなたのまちの映画祭」 電気館のスクリーン" width="1800" height="1202" loading="lazy" decoding="async" />
+            <div class="pa-panel-body" data-reveal>
+              <p class="pa-project-label"><span aria-hidden="true">01</span> FILM FESTIVAL</p>
+              <h3>あなたのまちの映画祭</h3>
+              <p>熊本の映画館を舞台に、地域から生まれた作品と観客が出会う映画祭。つくる人にも、観る人にも、新しい入口をつくります。</p>
+              <span class="pa-panel-link">公式サイト →</span>
+            </div>
+          </a>
+        </li>
+        <li class="pa-project-wide">
+          <a class="pa-panel" href="https://lumina-site-ecru.vercel.app/" target="_blank" rel="noopener noreferrer">
+            <img src="assets/lumina-site-group.jpg" alt="会場に集まった出展者たち" width="1600" height="1069" loading="lazy" decoding="async" />
+            <div class="pa-panel-body" data-reveal>
+              <p class="pa-project-label"><span aria-hidden="true">02</span> EXHIBITION</p>
+              <h3>写真映像展 lumina</h3>
+              <p>写真や映像を、実際の展示空間で人に届ける機会。作品をつくるだけで終わらず、発表する経験までつなげます。</p>
+              <span class="pa-panel-link">公式サイト →</span>
+            </div>
+          </a>
+        </li>
+        <li class="pa-project-wide">
+          <a class="pa-panel" href="https://last-call-movie.vercel.app/" target="_blank" rel="noopener noreferrer">
+            <img src="assets/last-call-movie-gallery-3.jpg" alt="映画『ラストコール』の上映イベント" width="2200" height="1467" loading="lazy" decoding="async" />
+            <div class="pa-panel-body" data-reveal>
+              <p class="pa-project-label"><span aria-hidden="true">03</span> FILM</p>
+              <h3>映画『ラストコール』</h3>
+              <p>熊本・天草を舞台に制作した青春映画。企画から撮影、上映まで、多くの人と一緒に一本の作品を形にしました。</p>
+              <span class="pa-panel-link">公式サイト →</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="pa-mini" href="https://yolo-photo-walk.vercel.app/" target="_blank" rel="noopener noreferrer" data-reveal>
+            <img src="history/img/2026-08-23.jpg" width="1600" height="1067" alt="YOLO CHARITY PHOTO WALK in 黒川温泉の様子" loading="lazy" decoding="async" />
+            <div class="pa-mini-copy">
+              <p class="pa-project-label"><span aria-hidden="true">04</span> CHARITY / COMMUNITY</p><h3>チャリティーフォトウォーク</h3>
+              <p>写真を楽しみながら地域を歩き、開催に必要な経費を除いた金額を支援へ届ける活動。開催後は収支・寄付額・寄付先・証明を公開しています。</p><span class="pa-mini-link">活動・寄付実績を見る →</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="pa-mini" href="/hub/events" data-reveal>
+            <img src="history/img/2024-11-23.jpg" width="900" height="600" alt="演技＆映像ワークショップ" loading="lazy" decoding="async" />
+            <div class="pa-mini-copy">
+              <p class="pa-project-label"><span aria-hidden="true">05</span> MONTHLY</p><h3>演技練習会</h3>
+              <p>声を出し、身体を動かし、実際に演じてみる練習の場。未経験から試すことができ、作品への出演につながることもあります。</p><span class="pa-mini-link">イベント一覧 →</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="pa-mini" href="https://yolo-soudan.vercel.app/" target="_blank" rel="noopener noreferrer" data-reveal>
+            <img src="assets/lumina-site-shoot.jpg" width="1600" height="1069" alt="会場内での撮影の様子" loading="lazy" decoding="async" />
+            <div class="pa-mini-copy">
+              <p class="pa-project-label"><span aria-hidden="true">06</span> FOR BUSINESS</p><h3>YOLO相談</h3>
+              <p>企業・店舗・地域の「撮ってほしい」「作ってほしい」という相談を、クリエイターや制作の機会につなげる窓口です。</p><span class="pa-mini-link">相談サイト →</span>
+            </div>
+          </a>
+        </li>
+      </ol>
     </section>
 
     <section class="pa-next" id="next" aria-label="Next">
@@ -198,11 +209,6 @@
           <h2>出演する</h2>
           <a href="/model/">モデル・俳優募集 →</a>
           <a href="/talents/">公式モデル →</a>
-        </article>
-        <article>
-          <img src="assets/lumina-site-group.jpg" width="1600" height="1069" alt="会場に集まった出展者たち" loading="lazy" decoding="async" />
-          <h2>YOLO COMMUNITY</h2>
-          <a href="https://community.creativeyolo.com/">YOLO COMMUNITYを開く →</a>
         </article>
         <article>
           <img src="assets/lumina-site-shoot.jpg" width="1600" height="1069" alt="会場内での撮影の様子" loading="lazy" decoding="async" />
@@ -304,15 +310,16 @@
 
     <section class="pa-community" id="community" aria-label="Community">
       <div class="pa-community-copy" data-reveal>
-        <p class="pa-label">Community</p>
-        <h2>ひとりで始めなくていい。</h2>
-        <p>写真、映像、演技、モデル、音楽。さまざまなことに興味を持つ人が集まり、10代から30代を中心に<strong>約100名</strong>が参加しています。</p>
-        <p><a class="pa-text-link" href="#join">参加方法を見る →</a></p>
+        <div>
+          <p class="pa-label">Community</p>
+          <h2>ひとりで始めなくていい。</h2>
+          <p>写真、映像、演技、モデル、音楽。さまざまなことに興味を持つ人が集まり、10代から30代を中心に<strong>約100名</strong>が参加しています。</p>
+          <a class="pa-text-link" href="#join">参加方法を見る →</a>
+        </div>
         <div class="pa-hub" id="hub">
-          <p class="pa-label">YOLO COMMUNITY</p>
-          <p><strong>YOLO COMMUNITY</strong> は、メンバー向けの活動拠点です。イベント予定やメンバー情報、これまでの参加履歴などをまとめて確認できます。</p>
-          <p class="pa-hub-actions"><a class="pa-btn pa-btn-line" href="/hub/">YOLO COMMUNITYを開く →</a> <a class="pa-text-link" href="/hub/my">Discordでログイン</a></p>
-          <p class="pa-small">イベントとメンバー名鑑はどなたでも閲覧できます。活動履歴やマイページは、Discord認証後に利用できます。</p>
+          <h3 class="pa-label">YOLO COMMUNITY</h3>
+          <p>メンバー向けの活動拠点です。イベント予定やメンバー情報、これまでの参加履歴などをまとめて確認できます。</p>
+          <a class="pa-btn pa-btn-line" href="/hub/">YOLO COMMUNITYを開く →</a>
         </div>
       </div>
       <div class="pa-strip" tabindex="0" role="region" aria-label="活動の様子（横にスクロールできます）">
@@ -339,11 +346,16 @@
           <p class="pa-label">Model / Actor</p>
           <p class="pa-talent-over">CASTING &amp; TALENT ENTRY</p>
           <h2>モデル・俳優として、<br />作品に出る。</h2>
-          <p>YOLOでは、コミュニティとは別に、モデル・俳優の登録制度を設けています。経験の有無にかかわらず、これから活動してみたい方の応募を受け付けています。</p>
-          <div class="pa-chips" aria-label="募集の特徴"><span>未経験OK</span><span>登録は審査制</span><span>熊本を中心に活動</span></div>
+          <ul class="pa-talent-cards" aria-label="募集の特徴" role="list">
+            <li>未経験OK</li>
+            <li>登録は審査制</li>
+            <li>熊本を中心に活動</li>
+          </ul>
           <p class="pa-small">登録後は、YOLOの撮影や映像作品をはじめ、条件が合う企画・案件の候補としてご案内します。活動実績や希望に応じて、より継続的なサポートをご相談する場合もあります。</p>
-          <p><a class="pa-btn pa-btn-line" href="/model/">登録について見る・応募する →</a></p>
-          <p><a class="pa-text-link" href="/talents/">公式モデルのプロフィールを見る →</a></p>
+          <div class="pa-talent-actions">
+            <a class="pa-btn pa-btn-line" href="/model/">登録について見る・応募する →</a>
+            <a class="pa-btn pa-btn-line" href="/talents/">公式モデルのプロフィールを見る →</a>
+          </div>
           <p class="pa-small pa-fine">※応募＝登録・出演・仕事の保証ではありません。登録後も案件ごとに選考があります。</p>
         </div>
         <div class="talent-visual" data-reveal aria-hidden="true">
