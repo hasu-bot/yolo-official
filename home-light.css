@@ -449,3 +449,7 @@ body.home-light {
 .contact-path h3 { font-size: 1.05rem; font-weight: 600; margin: 0 0 var(--sp-3); color: #111111; }
 .contact-path p { margin: 0 0 var(--sp-4); color: rgba(17,17,17,.72); font-size: var(--fs-small); }
 @media (min-width: 760px) { .contact-paths { grid-template-columns: 1fr 1fr; } }
+/* CONTACT: 2枚のカードのボタン位置と重さをそろえる */
+.contact-path { display: flex; flex-direction: column; }
+.contact-path p { flex: 1; }
+.contact-path .button { align-self: flex-start; }
