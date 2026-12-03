@@ -78,8 +78,8 @@ export function renderCasting() {
       '<link rel="stylesheet" href="/casting.css?v=20261018b"><script src="/casting.js?v=20261018b" defer></script></head>',
     )
     .replace(
-      'class="home-light talents-page"',
-      'class="home-light talents-page casting-page"',
+      'class="home-light talents-page model-chrome"',
+      'class="home-light talents-page model-chrome casting-page"',
     );
 }
 if (

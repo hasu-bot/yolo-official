@@ -1,6 +1,16 @@
 /* 案A×C CINEMATIC × PLATFORM — ヒーローの写真クロスフェード（reduced-motion では停止）。
    メニュー開閉・LINEリンク解決は site.js が担当。 */
 (function () {
+  var newsBand = document.querySelector(".pa-news-band");
+  var newsItems = document.querySelectorAll("#news .pa-news-list > li");
+  if (newsBand && newsItems.length) {
+    var bandList = newsBand.querySelector(".pa-news-band-list");
+    Array.from(newsItems).slice(0, 3).forEach(function (item) {
+      bandList.appendChild(item.cloneNode(true));
+    });
+    newsBand.hidden = false;
+  }
+
   var slides = document.querySelectorAll("[data-hero-slides] .pa-slide");
   var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var reduce = motion.matches;

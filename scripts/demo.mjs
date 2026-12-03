@@ -40,7 +40,7 @@ function swatch(index) {
 
 export async function createDemo() {
   const root = await mkdtemp(path.join(tmpdir(), 'yolo-model-demo-'));
-  for (const file of ['index.html', 'site.css', 'site.js', 'home-light.css', 'talent-section.css', 'refinement.css', 'yolo-tokens.css', 'talents.css', 'talents.js', 'casting.js', 'casting.css', 'casting', 'model', 'assets', 'history']) await cp(path.join(ROOT, file), path.join(root, file), { recursive: true });
+  for (const file of ['index.html', 'site.css', 'site.js', 'home-light.css', 'talent-section.css', 'refinement.css', 'yolo-tokens.css', 'talents.css', 'talents.js', 'casting.js', 'casting.css', 'model-chrome.css', 'public-navigation.css', 'proposal-ac.css', 'proposal-ac.js', 'casting', 'model', 'assets', 'history']) await cp(path.join(ROOT, file), path.join(root, file), { recursive: true });
   await mkdir(path.join(root, 'assets/talents'), { recursive: true });
   const records = ['sample-a', 'sample-b', 'sample-c', 'sample-d'].map(sampleRecord);
   records[1].profile.works = ['film'];

@@ -1,29 +1,5 @@
 /* Model / Actor Entry — light editorial direction */
-body:has(.model-page) {
-  background: #f7f7f3;
-  color: #111111;
-}
-
-body:has(.model-page) .site-header {
-  background: rgba(247,247,243,.9);
-  border-bottom: 1px solid rgba(17,17,17,.08);
-  backdrop-filter: blur(14px);
-  color: #111111;
-}
-body:has(.model-page) .brand-name { color: #111111; }
-body:has(.model-page) .desktop-nav a { color: rgba(17,17,17,.62); }
-body:has(.model-page) .desktop-nav a:hover,
-body:has(.model-page) .desktop-nav a:focus-visible { color: #111111; }
-body:has(.model-page) .desktop-nav .nav-join {
-  background: #1769e0;
-  color: #ffffff;
-}
-body:has(.model-page) .desktop-nav .nav-hub {
-  color: #111111;
-  font-weight: 600;
-}
-body:has(.model-page) .menu-button span:not(.sr-only) { background: #111111; }
-
+body.model-recruitment,
 .model-page {
   background: #f7f7f3;
   color: #111111;
