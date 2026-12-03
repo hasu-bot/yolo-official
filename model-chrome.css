@@ -1,0 +1,54 @@
+/* Recruitment, model directory and casting only. */
+body.model-chrome {
+  --ac-accent: #f0a92c;
+  --ac-accent-ink: #000;
+}
+
+.model-chrome .site-header {
+  background: #0a0a0a;
+  color: #fff;
+  border-bottom: 1px solid #333;
+  backdrop-filter: none;
+}
+
+.model-chrome .site-header .brand-mark {
+  flex: 0 0 26px;
+  height: 3px;
+  border-radius: 0;
+  background: #fff;
+}
+
+.model-chrome .site-header .brand-name {
+  color: #fff;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+}
+
+.model-chrome .site-header .desktop-nav a { color: inherit; }
+
+.model-chrome .button-primary,
+.model-chrome .talents-nav-cta,
+.model-chrome .talents-filters button[aria-pressed="true"],
+.model-chrome .desktop-nav a:last-child,
+.model-chrome .yolo-mobile-actions a:last-child {
+  background: var(--ac-accent);
+  border-color: var(--ac-accent);
+  color: var(--ac-accent-ink);
+}
+
+.model-chrome .yolo-mobile-actions a:last-child {
+  width: fit-content;
+  padding: 10px 16px;
+  border-radius: 99px;
+}
+
+.model-chrome .site-header :focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+.model-recruitment .model-page [id] { scroll-margin-top: 76px; }
+
+@media (max-width: 1099px) {
+  .model-recruitment .model-page [id] { scroll-margin-top: 70px; }
+}
