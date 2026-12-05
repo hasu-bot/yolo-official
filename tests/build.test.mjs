@@ -52,11 +52,12 @@ test('homepage publishes Organization JSON-LD and only confirmed production doma
   for (const page of pages) htmlByPage.set(page, await readFile(path.join(output, page), 'utf8'));
   for (const [page, html] of htmlByPage) {
     assert.doesNotMatch(html, /yolo-film-festival\.vercel\.app|yolo-magazine\.rencame\.net/, page);
+    assert.doesNotMatch(html, /last-call-movie\.vercel\.app|yolo-soudan\.vercel\.app/i, page);
   }
   const top = htmlByPage.get('index.html');
   assert.match(top, /href="https:\/\/festival\.creativeyolo\.com\/"/);
   assert.match(top, /href="https:\/\/magazine\.creativeyolo\.com\/"/);
-  for (const host of ['lumina-site-ecru.vercel.app', 'last-call-movie.vercel.app', 'yolo-soudan.vercel.app']) {
+  for (const host of ['lumina-site-ecru.vercel.app', 'lastcall.creativeyolo.com', 'soudan.creativeyolo.com']) {
     assert.match(top, new RegExp(`https://${host.replaceAll('.', '\\.')}/`));
   }
   const blocks = [...top.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
