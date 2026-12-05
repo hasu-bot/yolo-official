@@ -64,7 +64,7 @@ export function renderCasting() {
     <div class="honey" aria-hidden="true"><label>ウェブサイト<input name="website" tabindex="-1" autocomplete="off"></label></div>
     <div class="consent-box"><label><input name="privacyConsent" type="checkbox" required> お名前・連絡先・ご相談内容を、YOLOが受付・連絡・出演条件の調整のために利用することに同意します。入力内容は運営の管理画面で確認し、モデル本人への直接送信は行いません。モデルに相談内容を共有する際は必要な範囲で確認します。</label></div></fieldset>
     <button type="submit" disabled class="button button-primary">出演の相談を送信する <span aria-hidden="true">→</span></button><p id="casting-status" role="status" aria-live="polite" tabindex="-1"></p>
-    <noscript><p>このフォームの送信にはJavaScriptが必要です。<a href="https://yolo-soudan.vercel.app/">YOLOの相談窓口</a>もご利用いただけます。</p></noscript>
+    <noscript><p>このフォームの送信にはJavaScriptが必要です。<a href="https://soudan.creativeyolo.com/">YOLOの相談窓口</a>もご利用いただけます。</p></noscript>
   </form>`;
   return shell({
     title: "出演のご相談｜YOLO TALENTS",
