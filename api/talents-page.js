@@ -10,7 +10,7 @@ export default async function handler(request, response) {
     response.setHeader("Allow", "GET, HEAD");
     return response.status(405).end();
   }
-  const url = new URL(request.url, "https://yolo-official.vercel.app");
+  const url = new URL(request.url, "https://creativeyolo.com");
   const slug = request.query?.slug ?? url.searchParams.get("slug");
   if (
     slug &&
