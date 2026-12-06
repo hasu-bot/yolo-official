@@ -62,17 +62,22 @@ test('homepage publishes Organization JSON-LD and only confirmed production doma
   }
   const blocks = [...top.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
   assert.equal(blocks.length, 1);
-  const org = blocks[0];
-  assert.deepEqual(Object.keys(org), ['@context', '@type', 'name', 'url', 'logo', 'sameAs']);
-  assert.equal(org['@context'], 'https://schema.org');
-  assert.equal(org['@type'], 'Organization');
+  const graph = blocks[0];
+  assert.equal(graph['@context'], 'https://schema.org');
+  const org = graph['@graph'].find(node => node['@type'] === 'Organization');
+  assert.equal(org['@id'], 'https://creativeyolo.com/#organization');
   assert.equal(org.name, 'Creative YOLO');
   assert.equal(org.url, 'https://creativeyolo.com/');
   assert.equal(org.logo, 'https://creativeyolo.com/assets/ogp.png');
+  assert.equal(org.founder['@id'], 'https://ren-sakamoto.com/#person');
+  const site = graph['@graph'].find(node => node['@type'] === 'WebSite');
+  assert.equal(site['@id'], 'https://creativeyolo.com/#website');
+  assert.equal(site.publisher['@id'], org['@id']);
   assert.deepEqual(org.sameAs, [
     'https://festival.creativeyolo.com/',
     'https://magazine.creativeyolo.com/',
     'https://community.creativeyolo.com/',
+    'https://x.com/creative_YOLO',
     'https://www.instagram.com/creative.yolo/',
     'https://line.me/R/ti/p/@140irxqh',
   ]);
