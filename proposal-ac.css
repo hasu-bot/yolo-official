@@ -210,24 +210,29 @@ html { scroll-behavior: smooth; }
   grid-template-columns: repeat(4, minmax(0, 1fr));
   border-block: 1px solid var(--pa-line);
   max-width: 760px;
-  margin: 0 auto clamp(20px, 3vw, 34px);
+  margin: 0 auto clamp(28px, 4vw, 52px);
 }
 .pa-acronym div { display: grid; justify-items: center; gap: 8px; padding: clamp(10px, 1.4vw, 20px) 4px; }
 .pa-acronym div + div { border-inline-start: 1px solid var(--pa-line); }
 .pa-acronym b { font: 300 clamp(2.25rem, 6vw, 4.85rem)/1 var(--pa-en); }
 .pa-acronym span { font: 400 clamp(.64rem, 1.6vw, .9rem)/1.4 var(--pa-en); letter-spacing: .17em; color: var(--pa-dim); }
 .pa-yolo .pa-yolo-body, .pa-yolo .pa-yolo-sub {
-  margin: 0 auto .55em;
+  margin: 0 auto;
   font: 500 clamp(1rem, 2.45vw, 2.15rem)/1.55 var(--pa-mincho);
   word-break: auto-phrase;
   text-wrap: balance;
 }
-.pa-yolo .pa-yolo-sub { margin-top: 1.15em; font-size: clamp(1.05rem, 2.1vw, 1.7rem); }
+.pa-yolo .pa-yolo-sub {
+  max-inline-size: 34em;
+  margin-block-start: 1.5em;
+  font-size: clamp(1rem, 1.75vw, 1.375rem);
+  line-height: 1.95;
+}
 .pa-roles {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   max-width: 760px;
-  margin: clamp(22px, 3vw, 38px) auto 0;
+  margin: clamp(32px, 4vw, 54px) auto 0;
   padding: 0;
   list-style: none;
   border-block: 1px solid var(--pa-line);
