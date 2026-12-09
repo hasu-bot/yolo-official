@@ -13,7 +13,9 @@
         item.hidden = !on;
         if (on) n++;
       });
-      year.querySelector("[data-count]").textContent = n + (n === 1 ? " ACTIVITY" : " ACTIVITIES");
+      // 件数を確認中の年（data-count-hidden）は数字を出さない
+      var count = year.querySelector("[data-count]");
+      if (!count.hasAttribute("data-count-hidden")) count.textContent = n + (n === 1 ? " ACTIVITY" : " ACTIVITIES");
       year.querySelector(".year-empty").hidden = n > 0;
     });
   }

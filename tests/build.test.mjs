@@ -115,3 +115,45 @@ test('/community/ is published without placeholders, unconfirmed labels or repea
   const top = await readFile(path.join(output, 'index.html'), 'utf8');
   assert.match(top, /href="\/community\/">コミュニティのくわしい紹介を見る →/);
 });
+
+test('site review fixes: lumina is past, festival copy is current, acting practice is past, join step 3 matches, /community/ title targets Kumamoto creators', async t => {
+  const output = await mkdtemp(path.join(tmpdir(), 'yolo-public-review-'));
+  t.after(() => rm(output, { recursive: true, force: true }));
+  await buildSite({ output });
+  const top = await readFile(path.join(output, 'index.html'), 'utf8');
+  const history = await readFile(path.join(output, 'history/index.html'), 'utf8');
+  const community = await readFile(path.join(output, 'community/index.html'), 'utf8');
+
+  const next = history.match(/<ul class="next-list">([\s\S]*?)<\/ul>/)[1];
+  assert.doesNotMatch(next, /lumina/);
+  assert.match(next, /あなたのまちの映画祭/);
+  const y2026 = history.match(/<section class="history-year" id="y2026"[\s\S]*?<\/section>/)[0];
+  assert.match(y2026, /第3回 写真映像展「lumina/);
+  assert.match(y2026, /https:\/\/lumina-site-ecru\.vercel\.app\//);
+  assert.doesNotMatch(y2026, /\d+ ACTIVIT/, '2026 count is still being confirmed');
+  assert.doesNotMatch(top, /<h3>2026<\/h3><span>\d+ ACTIVIT/, '2026 count is still being confirmed');
+
+  for (const html of [top, history]) {
+    assert.doesNotMatch(html, /全国から作品を募集しています/);
+    assert.match(html, /上映作品7本/);
+  }
+
+  const projects = top.match(/<ol class="pa-project-list"[\s\S]*?<\/ol>/)[0];
+  assert.doesNotMatch(projects, /演技練習会|MONTHLY/);
+  assert.equal([...projects.matchAll(/<li[ >]/g)].length, 5);
+  assert.deepEqual([...projects.matchAll(/<span aria-hidden="true">(\d+)<\/span>/g)].map(m => m[1]), ['01', '02', '03', '04', '05']);
+  assert.match(projects, /ラストコール/);
+  assert.match(history, /<h3>演技練習会<\/h3>/);
+  assert.doesNotMatch(history, /続けられる場所をつくっています/);
+
+  const step3 = '気になる撮影会や企画があれば参加してみる';
+  for (const html of [top, history, community]) {
+    assert.ok(html.includes(step3));
+    assert.doesNotMatch(html, /撮影会・練習会・企画/);
+  }
+
+  const title = community.match(/<title>([^<]+)<\/title>/)[1];
+  assert.match(title, /熊本/);
+  assert.match(title, /クリエイター/);
+  assert.match(title, /Creative YOLO/);
+});
