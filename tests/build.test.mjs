@@ -145,6 +145,8 @@ test('site review fixes: lumina is past, festival copy is current, acting practi
   assert.match(projects, /ラストコール/);
   assert.match(history, /<h3>演技練習会<\/h3>/);
   assert.doesNotMatch(history, /続けられる場所をつくっています/);
+  const kinds = history.match(/<p class="kinds">[^<]*<\/p>/)[0];
+  assert.equal(kinds, '<p class="kinds">フォトウォーク、撮影会、ワークショップ、作品制作、展示、映画祭。</p>');
 
   const step3 = '気になる撮影会や企画があれば参加してみる';
   for (const html of [top, history, community]) {
