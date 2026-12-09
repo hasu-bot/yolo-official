@@ -11,6 +11,11 @@
       "permanent": true
     },
     {
+      "source": "/community",
+      "destination": "/community/",
+      "permanent": true
+    },
+    {
       "source": "/casting",
       "destination": "/casting/",
       "permanent": true
