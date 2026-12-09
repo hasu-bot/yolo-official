@@ -105,6 +105,9 @@ test('/community/ is published without placeholders, unconfirmed labels or repea
   const html = await readFile(path.join(output, 'community/index.html'), 'utf8');
   assert.match(html, /<link rel="canonical" href="https:\/\/creativeyolo\.com\/community\/" \/>/);
   assert.doesNotMatch(html, /確認中|ラストコール|RANGERS|href="#"/);
+  assert.doesNotMatch(html, /100人以上|14件/);
+  assert.equal([...html.replace(/<[^>]+>/g, '').matchAll(/約100名/g)].length, 1, '約100名 must appear exactly once');
+  assert.ok(!html.includes('id="people"'));
   assert.equal([...html.matchAll(/data-line/g)].length, 2);
   assert.equal([...html.matchAll(/cm-btn-primary/g)].length, 1);
   const photos = [...html.matchAll(/<img [^>]*src="([^"]+)"/g)].map(m => m[1]);

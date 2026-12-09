@@ -93,7 +93,7 @@ html { scroll-behavior: smooth; }
 
 /* ---- いま、YOLOでは ---- */
 .cm-years { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-top: clamp(32px, 5vw, 64px); }
-.cm-year { background: var(--cm-band); }
+.cm-year { background: var(--cm-band); min-width: 0; }
 .cm-year .cm-ph { aspect-ratio: 3 / 4; }
 .cm-year-body { padding: 20px 20px 24px; border-top: 1px solid var(--cm-line); }
 .cm-year-num { display: block; font: 300 clamp(3.4rem, 7vw, 6.4rem)/1 var(--cm-en); letter-spacing: -.01em; }
@@ -104,6 +104,8 @@ html { scroll-behavior: smooth; }
 .cm-about { display: flex; flex-wrap: wrap; gap: 8px 48px; align-items: baseline; margin-top: clamp(32px, 5vw, 56px); padding-top: 32px; border-top: 1px solid var(--cm-line); }
 .cm-big { font: 300 clamp(3rem, 7vw, 6rem)/1 var(--cm-en); }
 .cm-big small { font: 400 1rem var(--cm-mincho); margin-left: .2em; }
+.cm-year-now { font-size: clamp(2.6rem, 5.2vw, 4.7rem); padding-top: calc(clamp(3.4rem, 7vw, 6.4rem) - clamp(2.6rem, 5.2vw, 4.7rem)); }
+.cm-year-now small { display: block; margin: .9em 0 0; }
 .cm-about p { flex: 1 1 22em; margin: 0; }
 
 /* ---- ひとつの集まりの一日 ---- */
@@ -134,11 +136,13 @@ html { scroll-behavior: smooth; }
 
 /* ---- コミュニティの中で起きること ---- */
 .cm-inside-grid { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(28px, 4vw, 48px); border-top: 1px solid #d3d6db; }
-.cm-inside-item { padding: 28px 28px 8px 0; }
-.cm-inside-item + .cm-inside-item { padding-left: 28px; border-left: 1px solid #d3d6db; }
-.cm-inside-item h3 { font: 600 1.15rem/1.3 var(--cm-en); letter-spacing: .2em; margin-bottom: .8em; }
+.cm-inside-item { padding: 26px 28px 22px 0; border-bottom: 1px solid #d3d6db; }
+.cm-inside-item:not(:nth-child(3n+1)) { padding-left: 28px; border-left: 1px solid #d3d6db; }
+.cm-inside-item .cm-inside-freq { font: 400 .76rem/1.4 var(--cm-en); letter-spacing: .22em; color: var(--cm-blue); margin: 0 0 .7em; }
+.cm-inside-item h3 { font-size: 1.15rem; margin-bottom: .6em; }
 .cm-inside-item p { font-size: .94rem; }
 .cm-inside-item a { color: var(--cm-blue); }
+.cm .cm-inside-more { margin: 20px 0 0; }
 .cm-flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: clamp(36px, 5vw, 72px); }
 .cm-flow-item { position: relative; }
 .cm-flow-item .cm-ph { aspect-ratio: 4 / 5; }
@@ -150,19 +154,6 @@ html { scroll-behavior: smooth; }
 
 /* ---- Discord ---- */
 .cm .cm-dc-h { font-size: 1.1rem; letter-spacing: .06em; margin: clamp(40px, 5vw, 72px) 0 18px; }
-.cm-week { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
-.cm-week::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: var(--cm-line); }
-.cm-week li { position: relative; padding: 28px 20px 0 0; display: flex; flex-direction: column; gap: 4px; }
-.cm-week li::before { content: ""; position: absolute; left: 0; top: 0; width: 15px; height: 15px; border-radius: 50%; background: var(--cm-blue); }
-.cm-week-when { font: 400 .8rem var(--cm-en); letter-spacing: .2em; color: var(--cm-blue); }
-.cm-week b { font: 500 1.2rem/1.5 var(--cm-mincho); }
-.cm-week li > span:last-child { font-size: .86rem; color: var(--cm-dim); line-height: 1.6; }
-.cm-bignums { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(40px, 5vw, 72px); border-block: 1px solid #d3d6db; }
-.cm-bignums > div { padding: 28px 20px 24px 0; }
-.cm-bignums > div + div { padding-left: 28px; border-left: 1px solid #d3d6db; }
-.cm-bignums .cm-big { display: block; font-size: clamp(3.6rem, 8vw, 7rem); }
-.cm-bignums .cm-big small { font-size: clamp(1rem, 1.8vw, 1.5rem); }
-.cm-lbl { display: block; font-size: .9rem; color: var(--cm-dim); margin-top: .6em; line-height: 1.6; }
 .cm-dc-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(20px, 4vw, 56px); align-items: start; }
 .cm-dc-two > div { min-width: 0; }
 /* Discord 風の暗い画面（CSSで再現したイメージ。実スクリーンショットではない） */
@@ -194,19 +185,8 @@ html { scroll-behavior: smooth; }
 .cm-dc-steps span { display: block; font-family: var(--cm-mincho); font-size: 1.02rem; line-height: 1.7; }
 .cm-dc-steps small { display: block; font-size: .8rem; color: var(--cm-dim); line-height: 1.7; margin-top: .5em; }
 
-/* ---- 参加している人（約100名の数字だけ。個人の紹介はしない） ---- */
-.cm-people { position: relative; overflow: hidden; }
-.cm-people-bg { position: absolute; inset: 0; }
-.cm-people-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; opacity: .22; }
-.cm-people-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--cm-bg), transparent 22%, transparent 78%, var(--cm-bg)); }
-.cm-people .cm-inner { position: relative; z-index: 1; }
-.cm-people-count { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; margin: 0 0 1.4em; }
-.cm-people-count .cm-big { font-size: clamp(4rem, 10vw, 9rem); }
-.cm-people-count .cm-big small { font-size: clamp(1.2rem, 2vw, 1.8rem); margin-left: .15em; }
-.cm-people-sub { font-family: var(--cm-mincho); font-size: clamp(1.1rem, 2vw, 1.6rem); }
-
 /* ---- これまでの活動・MAGAZINE ---- */
-.cm-more { border-block: 1px solid var(--cm-line); text-align: center; padding-block: clamp(56px, 7vw, 96px); }
+.cm-more { background: var(--cm-band); text-align: center; padding-block: clamp(56px, 7vw, 96px); }
 .cm-more-inner { max-width: 1280px; margin: 0 auto; }
 .cm-more-link { display: inline-block; text-decoration: none; }
 .cm-more-link .cm-label { display: block; }
@@ -248,8 +228,8 @@ html { scroll-behavior: smooth; }
   .cm-day-no { font-size: 4.5rem; }
   .cm-forms { grid-template-columns: 1fr; }
   .cm-inside-grid, .cm-steps { grid-template-columns: 1fr; }
-  .cm-inside-item, .cm-inside-item + .cm-inside-item, .cm-steps li, .cm-steps li + li { padding: 20px 0; border-left: 0; }
-  .cm-inside-item + .cm-inside-item, .cm-steps li + li { border-top: 1px solid var(--cm-line); }
+  .cm-inside-item, .cm-inside-item:not(:nth-child(3n+1)), .cm-steps li, .cm-steps li + li { padding: 20px 0; border-left: 0; }
+  .cm-steps li + li { border-top: 1px solid var(--cm-line); }
   .cm-dc-two { grid-template-columns: 1fr; }
   .cm-dc-steps { grid-template-columns: 1fr 1fr; }
   .cm-dc-steps li:nth-child(odd) { padding-left: 0; border-left: 0; }
@@ -258,15 +238,11 @@ html { scroll-behavior: smooth; }
   .cm-hero-img { aspect-ratio: 390 / 300; object-position: 50% 30%; }
   .cm-hero-cap { position: static; padding: 10px var(--cm-pad) 0; color: var(--cm-dim); text-shadow: none; }
   .cm-year-body { padding: 14px 12px 18px; }
+  .cm-year-num, .cm-year-now { font-size: 3rem; padding-top: 0; }
+  .cm-year-num small { display: block; margin: .8em 0 0; letter-spacing: .18em; }
   .cm-year-head { font-size: .86rem; }
   .cm-flow { grid-template-columns: 1fr; gap: 16px; }
   .cm-flow-item + .cm-flow-item::before { left: 14px; top: -14px; transform: rotate(90deg); }
-  .cm-week { grid-template-columns: 1fr; }
-  .cm-week::before { left: 7px; right: auto; top: 0; bottom: 0; width: 1px; height: auto; }
-  .cm-week li { padding: 0 0 26px 34px; }
-  .cm-week li::before { top: 4px; }
-  .cm-bignums { grid-template-columns: 1fr; border-bottom: 0; }
-  .cm-bignums > div, .cm-bignums > div + div { padding: 22px 0; border-left: 0; border-bottom: 1px solid #d3d6db; }
   .cm-dc-steps { grid-template-columns: 1fr; }
   .cm-dc-steps li, .cm-dc-steps li + li { padding: 20px 0; border-left: 0; }
   .cm-dc-steps li + li { border-top: 1px solid var(--cm-line); }
