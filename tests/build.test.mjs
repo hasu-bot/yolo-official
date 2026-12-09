@@ -18,7 +18,7 @@ test('deployment build preserves existing pages and excludes source, samples and
   assert.ok(!files.includes('talents'), 'public profiles must use the live HUB gateway');
   const { server, url } = await startPreview({ root: output, port: 0 });
   t.after(() => new Promise(resolve => server.close(resolve)));
-  for (const route of ['/', '/model/', '/history/', '/casting/', '/talents.css', '/model-chrome.css', '/proposal-ac.js', '/talents.js', '/model/form.js']) assert.equal((await fetch(url + route)).status, 200, route);
+  for (const route of ['/', '/model/', '/history/', '/community/', '/community/community.css', '/casting/', '/talents.css', '/model-chrome.css', '/proposal-ac.js', '/talents.js', '/model/form.js']) assert.equal((await fetch(url + route)).status, 200, route);
   for (const route of ['/content/talents.json', '/scripts/talents.mjs', '/talents/sample-a/', '/talents/withdrawn/']) assert.equal((await fetch(url + route)).status, 404, route);
 });
 
@@ -40,6 +40,7 @@ test('every local stylesheet, script and image referenced by built pages is ship
   const sitemap = await readFile(path.join(output, 'sitemap.xml'), 'utf8');
   assert.match(sitemap, /<loc>https:\/\/creativeyolo\.com\/talents\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/creativeyolo\.com\/history\/<\/loc>/);
+  assert.equal(sitemap.split('<loc>https://creativeyolo.com/community/</loc>').length - 1, 1);
   assert.equal(sitemap.split('<loc>https://creativeyolo.com/casting/</loc>').length - 1, 1);
 });
 
@@ -95,4 +96,22 @@ test('top page shows listed models with a link to all models, and keeps the orig
   assert.match(top, /<a href="\/talents\/yuka\/"><img src="\/assets\/talents\/yuka\.webp"/);
   assert.match(top, /<a class="talent-featured-all" href="\/talents\/">/);
   assert.doesNotMatch(top, /MODEL<br \/>ACTOR/);
+});
+
+test('/community/ is published without placeholders, unconfirmed labels or repeated photos', async t => {
+  const output = await mkdtemp(path.join(tmpdir(), 'yolo-public-community-'));
+  t.after(() => rm(output, { recursive: true, force: true }));
+  await buildSite({ output });
+  const html = await readFile(path.join(output, 'community/index.html'), 'utf8');
+  assert.match(html, /<link rel="canonical" href="https:\/\/creativeyolo\.com\/community\/" \/>/);
+  assert.doesNotMatch(html, /確認中|ラストコール|RANGERS|href="#"/);
+  assert.doesNotMatch(html, /100人以上|14件/);
+  assert.equal([...html.replace(/<[^>]+>/g, '').matchAll(/約100名/g)].length, 1, '約100名 must appear exactly once');
+  assert.ok(!html.includes('id="people"'));
+  assert.equal([...html.matchAll(/data-line/g)].length, 2);
+  assert.equal([...html.matchAll(/cm-btn-primary/g)].length, 1);
+  const photos = [...html.matchAll(/<img [^>]*src="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(new Set(photos).size, photos.length, 'the same photo must not appear twice');
+  const top = await readFile(path.join(output, 'index.html'), 'utf8');
+  assert.match(top, /href="\/community\/">コミュニティのくわしい紹介を見る →/);
 });

@@ -606,3 +606,5 @@ html:not(.js) .pa-menu-button { display: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; }
 }
+
+.pa-community-copy .pa-text-link { margin-right: 24px; }
