@@ -124,9 +124,8 @@ test('site review fixes: lumina is past, festival copy is current, acting practi
   const history = await readFile(path.join(output, 'history/index.html'), 'utf8');
   const community = await readFile(path.join(output, 'community/index.html'), 'utf8');
 
-  const next = history.match(/<ul class="next-list">([\s\S]*?)<\/ul>/)[1];
-  assert.doesNotMatch(next, /lumina/);
-  assert.match(next, /あなたのまちの映画祭/);
+  const next = history.match(/<ul class="next-list">([\s\S]*?)<\/ul>/)?.[1] ?? '';
+  assert.doesNotMatch(next, /lumina|第2回「あなたのまちの映画祭」/);
   const y2026 = history.match(/<section class="history-year" id="y2026"[\s\S]*?<\/section>/)[0];
   assert.match(y2026, /第3回 写真映像展「lumina/);
   assert.match(y2026, /https:\/\/lumina-site-ecru\.vercel\.app\//);
@@ -135,7 +134,12 @@ test('site review fixes: lumina is past, festival copy is current, acting practi
 
   for (const html of [top, history]) {
     assert.doesNotMatch(html, /全国から作品を募集しています/);
-    assert.match(html, /上映作品7本/);
+    const festival = html === top ? top.match(/<section class="pa-next"[\s\S]*?<\/section>/)[0] : y2026;
+    assert.match(festival, /datetime="2026-12-12"/);
+    assert.match(festival, /短編映画7作品を上映しました/);
+    assert.ok(festival.includes('href="https://festival.creativeyolo.com/awards.html"'));
+    assert.ok(festival.includes('href="https://festival.creativeyolo.com/awards.html#report"'));
+    assert.doesNotMatch(festival, /来場予約|Next \/ Upcoming/);
   }
 
   const projects = top.match(/<ol class="pa-project-list"[\s\S]*?<\/ol>/)[0];
