@@ -54,12 +54,16 @@ test('homepage publishes Organization JSON-LD and only confirmed production doma
   for (const [page, html] of htmlByPage) {
     assert.doesNotMatch(html, /yolo-film-festival\.vercel\.app|yolo-magazine\.rencame\.net/, page);
     assert.doesNotMatch(html, /last-call-movie\.vercel\.app|yolo-soudan\.vercel\.app/i, page);
+    assert.doesNotMatch(html, /href="\/hub\/|letter-camera-consultation\.vercel\.app|lumina-site-ecru\.vercel\.app/i, page);
   }
   const top = htmlByPage.get('index.html');
   assert.match(top, /href="https:\/\/festival\.creativeyolo\.com\/"/);
   assert.match(top, /href="https:\/\/magazine\.creativeyolo\.com\/"/);
-  for (const host of ['lumina-site-ecru.vercel.app', 'lastcall.creativeyolo.com', 'soudan.creativeyolo.com']) {
+  for (const host of ['letter.creativeyolo.com', 'lastcall.creativeyolo.com', 'soudan.creativeyolo.com']) {
     assert.match(top, new RegExp(`https://${host.replaceAll('.', '\\.')}/`));
+  }
+  for (const dest of ['community.creativeyolo.com/my', 'community.creativeyolo.com/events', 'annual.creativeyolo.com/2026/']) {
+    assert.ok(top.includes(`href="https://${dest}"`), dest);
   }
   const blocks = [...top.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
   assert.equal(blocks.length, 1);
@@ -128,7 +132,7 @@ test('site review fixes: lumina is past, festival copy is current, acting practi
   assert.doesNotMatch(next, /lumina|第2回「あなたのまちの映画祭」/);
   const y2026 = history.match(/<section class="history-year" id="y2026"[\s\S]*?<\/section>/)[0];
   assert.match(y2026, /第3回 写真映像展「lumina/);
-  assert.match(y2026, /https:\/\/lumina-site-ecru\.vercel\.app\//);
+  assert.ok(y2026.includes('href="https://annual.creativeyolo.com/2026/"'));
   assert.doesNotMatch(y2026, /\d+ ACTIVIT/, '2026 count is still being confirmed');
   assert.doesNotMatch(top, /<h3>2026<\/h3><span>\d+ ACTIVIT/, '2026 count is still being confirmed');
 
