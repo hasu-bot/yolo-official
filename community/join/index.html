@@ -4,17 +4,17 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>コミュニティ参加応募フォーム｜Creative YOLO</title>
-  <meta name="description" content="熊本のクリエイターコミュニティ Creative YOLO は承認制です。このフォームから応募いただいた内容を確認のうえ、合う方にはメールでDiscordの招待リンクをお送りします。" />
+  <meta name="description" content="熊本のクリエイターコミュニティ Creative YOLO は承認制です。このフォームから応募いただいた内容を確認のうえ、合う方にはメールなどでDiscordの招待リンクをお送りします。" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="コミュニティ参加応募フォーム｜Creative YOLO" />
-  <meta property="og:description" content="熊本のクリエイターコミュニティ Creative YOLO は承認制です。このフォームから応募いただいた内容を確認のうえ、合う方にはメールでDiscordの招待リンクをお送りします。" />
+  <meta property="og:description" content="熊本のクリエイターコミュニティ Creative YOLO は承認制です。このフォームから応募いただいた内容を確認のうえ、合う方にはメールなどでDiscordの招待リンクをお送りします。" />
   <link rel="canonical" href="https://creativeyolo.com/community/join/" />
   <meta property="og:url" content="https://creativeyolo.com/community/join/" />
   <meta property="og:image" content="https://creativeyolo.com/assets/ogp.png" />
   <meta property="og:locale" content="ja_JP" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="コミュニティ参加応募フォーム｜Creative YOLO" />
-  <meta name="twitter:description" content="熊本のクリエイターコミュニティ Creative YOLO は承認制です。このフォームから応募いただいた内容を確認のうえ、合う方にはメールでDiscordの招待リンクをお送りします。" />
+  <meta name="twitter:description" content="熊本のクリエイターコミュニティ Creative YOLO は承認制です。このフォームから応募いただいた内容を確認のうえ、合う方にはメールなどでDiscordの招待リンクをお送りします。" />
   <meta name="twitter:image" content="https://creativeyolo.com/assets/ogp.png" />
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0b0b'/%3E%3Crect x='8' y='30' width='48' height='4' fill='%23ffffff'/%3E%3C/svg%3E" />
@@ -23,7 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho+B1:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/yolo-tokens.css?v=20260921b" />
   <link rel="stylesheet" href="/community/community.css?v=20261209" />
-  <link rel="stylesheet" href="/community/join/join.css?v=20261218" />
+  <link rel="stylesheet" href="/community/join/join.css?v=20261218b" />
   <script src="/analytics.js?v=20261206" defer></script>
 </head>
 <body class="cm cmj-page">
@@ -65,7 +65,7 @@
     <section class="cm-sec cm-sec-flush cmj-intro">
       <div class="cm-inner cmj-narrow">
         <p class="cm-label">COMMUNITY JOIN</p>
-        <h1 id="join-form-title">コミュニティ参加応募フォーム</h1>
+        <h1 id="join-form-title"><span>コミュニティ参加</span><span>応募フォーム</span></h1>
         <p class="cm-lead">Creative YOLOのDiscordコミュニティは、承認制です。招待リンクはこのサイトでは公開していません。下記の項目を送っていただくと、坂本蓮が内容を確認し、合う方にはメールなどでDiscordの招待リンクをお送りします。</p>
         <p class="cm-lead cmj-note">※ 送信してすぐに招待リンクが届くものではありません。確認には数日かかる場合があります。</p>
       </div>
@@ -82,7 +82,7 @@
           <div class="cmj-field">
             <label for="cmj-sns">X / Instagram などのSNSアカウント<span class="cmj-required">必須</span></label>
             <input id="cmj-sns" name="sns" type="text" maxlength="300" placeholder="URLまたは@アカウント名" required />
-            <p class="cmj-help">どんな活動をしているか確認するために使います。</p>
+            <p class="cmj-help">どんな活動をしているか確認するために使います。SNSがなければ、ポートフォリオなどのURLでも大丈夫です。</p>
           </div>
 
           <div class="cmj-field">
@@ -92,7 +92,8 @@
 
           <div class="cmj-field">
             <label for="cmj-email">メールアドレス<span class="cmj-required">必須</span></label>
-            <input id="cmj-email" name="email" type="email" autocomplete="email" maxlength="320" placeholder="承認後、Discordの招待リンクをお送りします" required />
+            <input id="cmj-email" name="email" type="email" autocomplete="email" maxlength="320" placeholder="例：name@example.com" aria-describedby="cmj-email-help" required />
+            <p class="cmj-help" id="cmj-email-help">承認後、このアドレスにDiscordの招待リンクをお送りします。</p>
           </div>
 
           <fieldset class="cmj-promises">
@@ -112,6 +113,8 @@
             <label for="cmj-website">Website</label>
             <input id="cmj-website" name="website" type="text" tabindex="-1" autocomplete="off" />
           </div>
+
+          <p class="cmj-privacy">いただいた情報は、応募内容の確認とご連絡（招待リンクのお送りなど）にのみ使います。</p>
 
           <div class="cmj-actions">
             <button class="cm-btn cm-btn-primary cm-btn-large" type="submit" id="cmj-submit">応募を送信する</button>
