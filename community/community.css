@@ -201,7 +201,8 @@ html { scroll-behavior: smooth; }
 .cm-steps b { display: block; font: 200 clamp(3rem, 5vw, 4.4rem)/1 var(--cm-en); color: var(--cm-blue); margin-bottom: .2em; }
 .cm-steps span { display: block; font-family: var(--cm-mincho); font-size: 1.1rem; line-height: 1.7; }
 .cm-join-note { color: var(--cm-dim); max-width: 40em; }
-.cm .cm-cta { margin: 32px 0 clamp(56px, 8vw, 104px); }
+.cm .cm-cta { margin: 32px 0 12px; }
+.cm-join-alt { margin: 0 0 clamp(56px, 8vw, 104px); font-size: .85rem; }
 .cm-faq { max-width: 880px; margin: 0; border-top: 1px solid var(--cm-line); }
 .cm-faq div { padding: 24px 0; border-bottom: 1px solid var(--cm-line); }
 .cm-faq dt { font-family: var(--cm-mincho); font-size: clamp(1.1rem, 1.8vw, 1.35rem); margin-bottom: .5em; }

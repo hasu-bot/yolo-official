@@ -1,0 +1,126 @@
+/* /community/join/ 専用スタイル。community.css の .cm 基本スタイル（白基調）を前提に、
+   フォーム部分だけを cmj- プレフィックスで追加する。スマホ表示を基準に組み、
+   PCでは少し余白を広げるだけに留める。 */
+
+.cmj-narrow { max-width: 640px; }
+
+.cmj-intro { padding-bottom: 0; }
+.cmj-note { color: var(--cm-dim); font-size: .88rem; }
+
+.cmj-form-sec { padding-top: clamp(32px, 5vw, 48px); }
+
+.cmj-form { display: grid; gap: 1.5rem; margin-top: 0; }
+
+.cmj-field { display: grid; gap: .5rem; }
+
+.cmj-field label {
+  font-size: .92rem;
+  font-weight: 500;
+  color: var(--cm-ink);
+}
+
+.cmj-required {
+  margin-left: .4rem;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--yolo-light);
+}
+
+.cmj-form input[type="text"],
+.cmj-form input[type="email"],
+.cmj-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--cm-line);
+  border-radius: var(--rad-s);
+  background: var(--cm-bg);
+  color: var(--cm-ink);
+  font: inherit;
+  font-size: 16px; /* iOSでズームさせない */
+  padding: .85rem .95rem;
+  outline: none;
+  transition: border-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base);
+}
+
+.cmj-form input::placeholder,
+.cmj-form textarea::placeholder { color: rgba(17,17,17,.38); }
+
+.cmj-form textarea { min-height: 140px; resize: vertical; line-height: 1.75; }
+
+.cmj-form input:focus,
+.cmj-form textarea:focus {
+  border-color: var(--cm-blue);
+  box-shadow: 0 0 0 3px rgba(23,105,224,.16);
+}
+
+.cmj-help { margin: 0; color: var(--cm-dim); font-size: .8rem; line-height: 1.6; }
+
+.cmj-promises {
+  display: grid;
+  gap: .9rem;
+  margin: 0;
+  padding: 1.2rem 1.25rem;
+  border: 1px solid var(--cm-line);
+  border-radius: var(--rad-m);
+  background: var(--cm-band);
+}
+
+.cmj-promises legend {
+  padding: 0 .4rem;
+  font-size: .92rem;
+  font-weight: 500;
+  color: var(--cm-ink);
+}
+
+.cmj-promise-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: .9rem;
+  color: var(--cm-soft);
+  line-height: 1.8;
+}
+
+.cmj-consent {
+  display: flex;
+  gap: .7rem;
+  align-items: flex-start;
+  font-size: .9rem;
+  line-height: 1.7;
+  color: var(--cm-ink);
+  cursor: pointer;
+}
+
+.cmj-consent input { margin-top: .3rem; accent-color: var(--yolo-light); flex: none; }
+
+.cmj-honeypot {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+}
+
+.cmj-actions { display: grid; gap: .9rem; justify-items: center; margin-top: .4rem; }
+.cmj-actions .cm-btn { width: 100%; max-width: 360px; }
+
+.cmj-status { min-height: 1.4rem; margin: 0; text-align: center; font-size: .88rem; line-height: 1.6; }
+.cmj-status[data-state="error"] { color: #a53434; }
+.cmj-status[data-state="success"] { color: #1f6b3a; }
+
+.cmj-success {
+  margin-top: .5rem;
+  padding: 2rem 1.4rem;
+  border: 1px solid var(--cm-line);
+  border-radius: var(--rad-m);
+  background: var(--cm-band);
+  text-align: center;
+}
+.cmj-success h2 { font-size: 1.3rem; margin-bottom: .6em; }
+.cmj-success p { margin: .4rem 0 0; color: var(--cm-soft); line-height: 1.8; }
+
+.cmj-back { margin-top: 2rem; }
+
+@media (min-width: 720px) {
+  .cmj-promises { padding: 1.4rem 1.6rem; }
+}
