@@ -62,7 +62,7 @@ test('homepage publishes Organization JSON-LD and only confirmed production doma
   for (const host of ['letter.creativeyolo.com', 'lastcall.creativeyolo.com', 'soudan.creativeyolo.com']) {
     assert.match(top, new RegExp(`https://${host.replaceAll('.', '\\.')}/`));
   }
-  for (const dest of ['community.creativeyolo.com/my', 'community.creativeyolo.com/events', 'annual.creativeyolo.com/2026/']) {
+  for (const dest of ['community.creativeyolo.com/my', 'community.creativeyolo.com/events', 'annual.creativeyolo.com/', 'annual.creativeyolo.com/2026/']) {
     assert.ok(top.includes(`href="https://${dest}"`), dest);
   }
   const blocks = [...top.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
