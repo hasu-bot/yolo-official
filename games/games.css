@@ -1,0 +1,26 @@
+/* YOLO GAMES — /games/ とトップの #games。土台は proposal-ac.css */
+.gm-main { padding: calc(76px + clamp(40px, 7vw, 96px)) var(--pa-pad) clamp(64px, 9vw, 128px); }
+.gm-inner { max-width: 1280px; margin: 0 auto; }
+.gm-head { border-bottom: 3px solid var(--ac-accent); padding-bottom: clamp(24px, 4vw, 48px); }
+.pa .gm-head h1 { font: 400 clamp(2.5rem, 8vw, 6.4rem)/1.05 var(--pa-en); letter-spacing: .06em; }
+.pa .gm-head p { margin: 1em 0 0; color: var(--pa-text-soft); }
+.gm-list { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 40px); margin: clamp(24px, 4vw, 48px) 0 0; padding: 0; list-style: none; }
+.gm-list > li { min-width: 0; }
+.gm-card { display: flex; flex-direction: column; height: 100%; background: var(--pa-bg2); border: 1px solid var(--pa-line); text-decoration: none; transition: background var(--dur-base), border-color var(--dur-base); }
+a.gm-card:hover { background: var(--ac-accent-tint); border-color: var(--ac-accent); }
+.pa .gm-card img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.gm-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: clamp(20px, 2.6vw, 36px); }
+.gm-copy h2 { font-size: clamp(1.35rem, 2.4vw, 2rem); }
+.gm-sub { color: var(--pa-dim); font-size: .92rem; }
+.gm-status { margin-top: auto; font-size: .92rem; letter-spacing: .06em; }
+a.gm-card .gm-status { border-bottom: 1px solid var(--pa-white); padding-bottom: 3px; }
+span.gm-status { color: var(--pa-dim); }
+a.gm-card span.gm-status { color: inherit; }
+.pa .gm-back { margin-top: clamp(40px, 6vw, 72px); }
+.gm-home { padding: 0 var(--pa-pad) clamp(48px, 6vw, 88px); }
+.gm-home .pa-panel { border: 1px solid var(--pa-line); }
+.gm-home .pa-panel-body h2 { font-family: var(--pa-en); font-weight: 400; font-size: clamp(2.2rem, 6vw, 5rem); line-height: 1.1; letter-spacing: .06em; margin-bottom: .3em; }
+@media (max-width: 700px) {
+  .gm-main { padding-top: calc(64px + 36px); }
+  .gm-list { grid-template-columns: 1fr; }
+}
