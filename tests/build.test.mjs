@@ -18,7 +18,7 @@ test('deployment build preserves existing pages and excludes source, samples and
   assert.ok(!files.includes('talents'), 'public profiles must use the live HUB gateway');
   const { server, url } = await startPreview({ root: output, port: 0 });
   t.after(() => new Promise(resolve => server.close(resolve)));
-  for (const route of ['/', '/model/', '/history/', '/community/', '/community/join/', '/privacy/', '/community/community.css', '/community/join/join.css', '/community/join/join.js', '/casting/', '/talents.css', '/model-chrome.css', '/proposal-ac.js', '/talents.js', '/model/form.js']) assert.equal((await fetch(url + route)).status, 200, route);
+  for (const route of ['/', '/model/', '/history/', '/community/', '/community/join/', '/games/', '/privacy/', '/community/community.css', '/community/join/join.css', '/community/join/join.js', '/casting/', '/talents.css', '/model-chrome.css', '/proposal-ac.js', '/talents.js', '/model/form.js']) assert.equal((await fetch(url + route)).status, 200, route);
   for (const route of ['/content/talents.json', '/scripts/talents.mjs', '/talents/sample-a/', '/talents/withdrawn/']) assert.equal((await fetch(url + route)).status, 404, route);
 });
 
@@ -166,4 +166,20 @@ test('site review fixes: lumina is past, festival copy is current, acting practi
   assert.match(title, /熊本/);
   assert.match(title, /クリエイター/);
   assert.match(title, /Creative YOLO/);
+});
+
+test('/games/ is linked from the top page and only links games that have a live site', async t => {
+  const output = await mkdtemp(path.join(tmpdir(), 'yolo-public-games-'));
+  t.after(() => rm(output, { recursive: true, force: true }));
+  await buildSite({ output });
+  const html = await readFile(path.join(output, 'games/index.html'), 'utf8');
+  const top = await readFile(path.join(output, 'index.html'), 'utf8');
+  assert.match(top, /<section class="gm-home" id="games"[\s\S]*?href="\/games\/"/);
+  assert.doesNotMatch(html, /href="#"/);
+  const cards = [...html.matchAll(/<li>\s*<(a|div) class="gm-card"([^>]*)>([\s\S]*?)<\/li>/g)];
+  assert.ok(cards.length >= 1);
+  for (const [, tag, attrs, body] of cards) {
+    if (tag === 'a') assert.match(attrs, /href="https:\/\//);
+    else assert.match(body, /準備中/);
+  }
 });

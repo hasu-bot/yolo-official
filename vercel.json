@@ -21,6 +21,11 @@
       "permanent": true
     },
     {
+      "source": "/games",
+      "destination": "/games/",
+      "permanent": true
+    },
+    {
       "source": "/privacy",
       "destination": "/privacy/",
       "permanent": true
