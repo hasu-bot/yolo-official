@@ -21,6 +21,11 @@
       "permanent": true
     },
     {
+      "source": "/games/lumina",
+      "destination": "/games/lumina/",
+      "permanent": true
+    },
+    {
       "source": "/games/mayonaka-kippu",
       "destination": "/games/mayonaka-kippu/",
       "permanent": true
