@@ -18,7 +18,7 @@ test('deployment build preserves existing pages and excludes source, samples and
   assert.ok(!files.includes('talents'), 'public profiles must use the live HUB gateway');
   const { server, url } = await startPreview({ root: output, port: 0 });
   t.after(() => new Promise(resolve => server.close(resolve)));
-  for (const route of ['/', '/model/', '/history/', '/community/', '/community/join/', '/games/', '/privacy/', '/community/community.css', '/community/join/join.css', '/community/join/join.js', '/casting/', '/talents.css', '/model-chrome.css', '/proposal-ac.js', '/talents.js', '/model/form.js']) assert.equal((await fetch(url + route)).status, 200, route);
+  for (const route of ['/', '/model/', '/history/', '/community/', '/community/join/', '/games/', '/games/mayonaka-kippu/', '/privacy/', '/community/community.css', '/community/join/join.css', '/community/join/join.js', '/casting/', '/talents.css', '/model-chrome.css', '/proposal-ac.js', '/talents.js', '/model/form.js']) assert.equal((await fetch(url + route)).status, 200, route);
   for (const route of ['/content/talents.json', '/scripts/talents.mjs', '/talents/sample-a/', '/talents/withdrawn/']) assert.equal((await fetch(url + route)).status, 404, route);
 });
 
@@ -179,7 +179,7 @@ test('/games/ is linked from the top page and only links games that have a live 
   const cards = [...html.matchAll(/<li>\s*<(a|div) class="gm-card"([^>]*)>([\s\S]*?)<\/li>/g)];
   assert.ok(cards.length >= 1);
   for (const [, tag, attrs, body] of cards) {
-    if (tag === 'a') assert.match(attrs, /href="https:\/\//);
+    if (tag === 'a') assert.match(attrs, /href="(?:https:\/\/|\/games\/[a-z-]+\/")/);
     else assert.match(body, /準備中/);
   }
 });
