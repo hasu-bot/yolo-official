@@ -21,6 +21,11 @@
       "permanent": true
     },
     {
+      "source": "/games/mayonaka-kippu",
+      "destination": "/games/mayonaka-kippu/",
+      "permanent": true
+    },
+    {
       "source": "/games",
       "destination": "/games/",
       "permanent": true

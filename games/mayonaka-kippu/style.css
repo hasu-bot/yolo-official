@@ -1,0 +1,84 @@
+/* まよなかきっぷ 公式サイト。色と書体はゲーム本体（web/style.css）に合わせている */
+:root {
+  --night: #0d1024; --indigo: #171c45; --plum: #5a3560;
+  --cream: #fff8e8; --paper: #fdf3da; --brown: #3a2b22;
+  --gold: #ffcf5c; --brass: #e3b45a; --train: #b5301f; --train-dark: #7f1f16;
+  --pad: clamp(20px, 5vw, 64px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--night); color: var(--cream); font: 500 1rem/1.95 "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif; line-break: strict; overflow-x: hidden; }
+h1, h2, h3, h4, p, ol { margin: 0; padding: 0; }
+h1, h2, h3, h4 { font-weight: 700; line-height: 1.45; word-break: auto-phrase; text-wrap: balance; }
+h2 { font-size: clamp(1.6rem, 4vw, 2.6rem); }
+img { display: block; max-width: 100%; height: auto; }
+p { text-wrap: pretty; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--pad); }
+.skip { position: absolute; left: -999px; top: 8px; z-index: 9; padding: 8px 12px; background: var(--paper); color: var(--brown); }
+.skip:focus { left: 8px; }
+
+/* hero：ゲームのタイトル画面と同じ雪の駅 */
+.hero { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; min-height: min(100svh, 860px); overflow: hidden; background: linear-gradient(#0b2a5c, #143a72 55%, var(--indigo)); }
+.hero-art { grid-column: 2; grid-row: 1; align-self: stretch; position: relative; }
+.hero-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 92%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 28%); mask-image: linear-gradient(90deg, transparent, #000 28%); }
+.hero-copy { grid-column: 1; grid-row: 1; position: relative; z-index: 1; padding: 64px 0 64px max(var(--pad), calc((100vw - 1120px) / 2 + var(--pad))); }
+.hero h1 { font-size: clamp(2.7rem, 6.4vw, 5.4rem); line-height: 1.15; white-space: nowrap; text-shadow: 0 5px 0 #1b2350, 0 8px 28px #000a; }
+.hero-sub { margin: .9em 0 1.5em; font-size: clamp(1.1rem, 2vw, 1.5rem); line-height: 1.7; }
+.store { display: inline-block; padding: 10px 26px; border: 2px dashed var(--gold); border-radius: 12px; color: var(--gold); font-weight: 700; text-decoration: none; }
+a.store { background: var(--gold); border-style: solid; color: var(--brown); }
+.hero-note { margin-top: .9em; font-size: .92rem; }
+
+/* きっぷ */
+.story { padding: clamp(56px, 9vw, 112px) var(--pad); background: linear-gradient(var(--indigo), #2c2358); }
+.ticket { display: grid; grid-template-columns: 1fr 104px; max-width: 860px; margin: 0 auto; background: var(--paper); color: var(--brown); border-radius: 10px; box-shadow: 0 18px 50px #0007; transform: rotate(-1.2deg); }
+.ticket-main { padding: clamp(24px, 4.5vw, 52px); }
+.ticket h2 { margin-bottom: .8em; font-size: clamp(1.3rem, 3vw, 1.95rem); }
+.ticket p + p { margin-top: .8em; }
+.ticket-stub { display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; padding: 18px 0; border-left: 3px dotted #b99b6b; }
+.ticket-stub i { width: 36px; height: 36px; border: 2px solid #d2402f; border-radius: 50%; }
+
+/* 列車：窓に各話の舞台が見える */
+.line { padding: clamp(24px, 4vw, 48px) 0 clamp(64px, 9vw, 120px); background: linear-gradient(#2c2358, var(--plum)); }
+.line h2 { margin-bottom: 1em; }
+.car + .car { margin-top: clamp(48px, 6vw, 80px); }
+.car h3, .car-who { max-width: 1120px; margin: 0 auto; padding: 0 var(--pad); }
+.car h3 { font-size: clamp(1.2rem, 2.5vw, 1.6rem); }
+.car h3 span { margin-right: .7em; color: var(--gold); }
+.car-body { margin-top: 20px; overflow-x: auto; background: linear-gradient(#d8c9ae 0 14px, var(--train) 14px calc(100% - 22px), var(--brass) calc(100% - 22px) calc(100% - 14px), var(--train-dark) calc(100% - 14px)); }
+.car-body ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(14px, 2vw, 26px); max-width: 1120px; margin: 0 auto; padding: 42px var(--pad) 48px; list-style: none; }
+.window { overflow: hidden; border: 6px solid #f1dfba; border-radius: 18px; background: var(--night); box-shadow: 0 4px 0 var(--train-dark); }
+.window img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 92%; }
+.stop-no { margin-top: 14px; font-size: .85rem; line-height: 1.5; }
+.car h4 { font-size: 1.12rem; }
+.stop-sub { margin-top: .3em; font-size: .88rem; line-height: 1.7; }
+
+.play { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; padding-top: clamp(64px, 9vw, 120px); padding-bottom: clamp(64px, 9vw, 120px); }
+.play h2 { margin-bottom: .5em; }
+.play h3 { margin-top: 1.5em; font-size: 1.2rem; color: var(--gold); }
+.play-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.play-shots img { border: 3px solid var(--cream); border-radius: 22px; }
+.play-shots img + img { margin-top: 48px; }
+
+.fare { padding: clamp(56px, 8vw, 96px) 0; background: var(--paper); color: var(--brown); text-align: center; }
+.fare p { margin-top: .6em; }
+.fare .store { margin-top: 1.6em; border-color: #8a4a1c; color: #8a4a1c; }
+.fare a.store { background: var(--train); border-color: var(--train); color: #fff; }
+
+footer { padding: 36px 0 44px; font-size: .9rem; }
+footer nav { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-bottom: 14px; }
+footer nav a { padding: 6px 0; text-underline-offset: 4px; }
+
+@media (max-width: 860px) {
+  .car-body ol { width: max-content; max-width: none; grid-template-columns: repeat(5, min(58vw, 240px)); }
+}
+@media (max-width: 760px) {
+  .hero { display: block; min-height: 0; background: var(--indigo); }
+  .hero-art img { position: static; height: auto; aspect-ratio: 10 / 14; object-position: 50% 100%; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
+  .hero-copy { padding: 0 var(--pad) 44px; text-align: center; }
+  .hero h1 { font-size: 12vw; }
+  .ticket { grid-template-columns: 1fr; }
+  .ticket-stub { flex-direction: row; padding: 16px; border-left: 0; border-top: 3px dotted #b99b6b; }
+  .play { grid-template-columns: 1fr; }
+}
