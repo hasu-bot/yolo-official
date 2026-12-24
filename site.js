@@ -60,9 +60,9 @@ const LINE_OFFICIAL_URL = "https://line.me/R/ti/p/@140irxqh";
 (function () {
   if (!document.body.classList.contains("home-light")) return;
 
-  var charityUrl = "https://yolo-photo-walk.vercel.app/";
-  var reportUrl = "https://yolo-photo-walk.vercel.app/record.html";
-  var donationUrl = "https://yolo-photo-walk.vercel.app/donation.html";
+  var charityUrl = "https://photowalk.creativeyolo.com/";
+  var reportUrl = "https://photowalk.creativeyolo.com/record.html";
+  var donationUrl = "https://photowalk.creativeyolo.com/donation.html";
 
   document.querySelectorAll(".project-card").forEach(function (card) {
     var title = card.querySelector("h3");
